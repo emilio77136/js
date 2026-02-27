@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List Delegation</title>
+    <style>
+        #tasks {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 8px 12px;
+            margin: 4px 0;
+            background-color: #f0f0f0;
+            cursor: pointer;
+        }
+
+        .completed {
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Todo List</h2>
+
+    <ul id="tasks">
+        <li>Buy groceries</li>
+        <li>Clean room</li>
+        <li>Do homework</li>
+    </ul>
+
+    <script>
+        const tasks = document.getElementById("tasks");
+
+        // 🔥 YOUR TASK:
+        // 1. Add ONE event listener to the parent (#tasks)
+        // 2. When a task <li> is clicked:
+        //    - Toggle the class "completed"
+        //    - Console.log the text of the task
+		
+		tasks.addEventListener("click", function(e) {
+			if(e.target.tagName === 'LI'){
+			
+				if(e.target.classList.contains("Completed")) return;
+			
+				e.target.classList.add("Completed");
+				e.target.textContent = "Completed";
+			
+				console.log("Completed task: ", e.target.textContent);
+				
+				e.target.style.backgroundColor = "blue";
+
+				
+			
+			}
+		
+		
+		});
+		
+		
+    </script>
+
+</body>
+</html>

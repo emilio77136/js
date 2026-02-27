@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Delegation Practice</title>
+    <style>
+        #container {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .box {
+            width: 100px;
+            height: 100px;
+            background-color: lightgray;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .active {
+            background-color: orange;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Click a Box</h2>
+
+    <div id="container">
+        <li class="box" data-id="1">Box 1</li>
+        <li class="box" data-id="2">Box 2</li>
+        <li class="box" data-id="3">Box 3</li>
+    </div>
+
+    <script>
+        const container = document.getElementById("container");
+
+        // 🔥 YOUR JOB:
+        // Add ONE event listener to the container
+        // When a box is clicked:
+        // 1. Check that the clicked element has class "box"
+        // 2. Toggle the class "active"
+        // 3. Console.log the data-id
+		
+		container.addEventListener("click", function(e) {
+			
+			if (e.target.tagName === 'LI'){
+				console.log("clicked: ", e.target.textContent);
+				console.log("id: ", e.target.dataset.id);
+				e.target.classList.toggle("active");
+				
+			}
+				
+		});
+
+        
+
+    </script>
+
+</body>
+</html>

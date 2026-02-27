@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Color Picker Delegation</title>
+    <style>
+        #palette {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .color-box {
+            width: 80px;
+            height: 80px;
+            cursor: pointer;
+        }
+		
+
+        #selected-color {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Pick a Color</h2>
+
+    <div id="palette">
+        <li class="color-box" data-count="0" data-color="red" style="background-color: red;">0</li>
+        <li class="color-box" data-count="0" data-color="green" style="background-color: green;">0</li>
+        <li class="color-box" data-count="0" data-color="blue" style="background-color: blue;">0</li>
+    </div>
+
+    <p id="selected-color">Selected color: None</p>
+
+    <script>
+        const palette = document.getElementById("palette");
+        const selectedColor = document.getElementById("selected-color");
+
+        // 🔥 YOUR TASK:
+        // 1. Add ONE event listener to the palette container
+        // 2. When a .color-box is clicked:
+        //    - Read the data-color
+        //    - Update the text inside #selected-color
+        //    - (Optional) Add a border to show selection
+		
+		palette.addEventListener("click", function (e) {
+			if(e.target.tagName === 'LI'){
+			
+				selectedColor.textContent = "Selected Color: "+  e.target.dataset.color;
+				
+				let count = parseInt(e.target.dataset.count);
+				count++;
+				e.target.dataset.count = count;
+				e.target.textContent = count;
+				
+				console.log("Clicked: ", e.target.dataset.color);
+			
+			}
+		
+		
+		});
+		
+		
+    </script>
+
+</body>
+</html>
